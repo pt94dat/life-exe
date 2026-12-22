@@ -1,30 +1,26 @@
 # LIFE.EXE — Khu phố số 48
 
-**V0.02 · Prototype thử nghiệm NPC tự chủ + phòng chơi online bằng link mời.**
+**V0.03 · Prototype 2D tương tác**
 
 [🎮 Chơi LIFE.EXE](https://pt94dat.github.io/life-exe/)
 
-## NPC tự sống
-- 7 cư dân với hồ sơ riêng, nghề nghiệp, tiền, năng lượng, tâm trạng, kỹ năng, vị trí, mục tiêu và ký ức.
-- Mỗi lượt, những cư dân chưa có người điều khiển chọn hành động dựa theo nhu cầu, giờ trong ngày, công việc, tính cách và may rủi. Họ có thể làm việc, kiếm tiền, nghỉ, giao lưu, đi tìm việc hoặc đổi công việc.
-- Tab **Dân cư** hiển thị trạng thái hiện tại. Không ép NPC hay người chơi thành công giống nhau. Các sự kiện và callback của V0.01 vẫn còn.
+## Cách chơi
+- WASD / phím mũi tên: đi bộ; nhấp/chạm bản đồ để tìm đường đến điểm đích. Nhấp vào NPC để đi tới họ và mở hội thoại khi ở đủ gần.
+- E: tương tác với NPC gần nhất hoặc địa điểm hiện tại. Esc đóng hộp thoại; các phím số chọn câu trả lời. Có điều khiển cảm ứng trên điện thoại.
+- Đi qua nhà trọ, văn phòng, quán cà phê, trạm xe buýt; NPC cũng đi lại, làm việc, nghỉ, trao đổi với nhau. Một giờ trò chơi trôi qua sau khoảng 20 giây khám phá hoặc một hành động có kết quả; tạm ngừng đồng hồ khi mở cửa sổ thao tác.
+- Nhật ký, Dân cư, Hồ sơ ở nút Nhật ký. Lưu cục bộ tương thích V0.01/V0.02. Hành động tự nhập hiểu nhóm hành động có luật, không phải chatbot AI.
+- 7 NPC độc lập, mục tiêu, nghề nghiệp, tiền, năng lượng, tâm trạng, kỹ năng, ký ức và quan hệ; sự kiện phụ thuộc hoàn cảnh, tình huống và xác suất.
 
 ## Phòng chơi mời (experimental)
-1. Chọn **Phòng chơi → Tạo phòng mới**.
-2. Chia sẻ mã/link mời riêng với bạn bè.
-3. Người đến sau nhập tên, chọn **Vào phòng**. Hệ thống cấp ngẫu nhiên một trong các vai NPC chưa được người thật điều khiển.
-4. Tối đa 8 người: chủ phòng và 7 vai cư dân. NPC tiếp tục điều khiển các vai trống. Khi người tham gia rời hoặc mất kết nối, NPC tiếp quản lại chính hồ sơ đó, không reset tiền và lịch sử.
-5. Chủ phòng xử lý hành động, lưu trạng thái chính và giữ tab mở. Người chơi có thể trò chuyện, làm việc, đi lại, tìm việc, nghỉ, gửi lời mời. Trò đùa/xung đột với người thật bị chặn vì chưa có cơ chế đồng thuận.
-6. Khi chủ phòng đóng trang, phòng kết thúc; khách trở về bản chơi offline riêng. Chủ phòng có thể mở lại thế giới từ bản lưu cục bộ và tạo mã mới.
+1. Chọn **Phòng chơi → Tạo phòng mới**, chia sẻ link hoặc mã.
+2. Người chơi mới được ghép vào một vai NPC còn trống; tối đa 8 người kể cả chủ phòng. NPC tiếp quản khi người chơi rời.
+3. Chủ phòng là authority, giữ trạng thái và giữ tab mở. Gửi vị trí qua data channel, hành động có giới hạn; chưa cho troll/xung đột với người thật khi chưa có cơ chế đồng thuận.
+4. Khi chủ phòng đóng game, khách về bản offline. Link mời không phải tài khoản xác thực; không nhập dữ liệu cá nhân thật.
+5. V0.03 sử dụng giao thức phòng riêng; tất cả thành viên cần tải V0.03.
 
-**Kỹ thuật:** GitHub Pages + WebRTC data channel, sử dụng PeerJS 1.5.5 từ CDN khi bấm tạo/tham gia phòng. PeerJS Cloud làm signaling công cộng, không có server game chuyên dụng hoặc API trả phí. Link mời không phải tài khoản xác thực; hãy giữ kín mã và dùng tên nhân vật, không nhập dữ liệu cá nhân thật. Dữ liệu game được gửi giữa các thành viên phòng. Chủ phòng là authority và có quyền trả vai NPC. P2P có thể không kết nối ở một số mạng/NAT/firewall; chưa cấu hình TURN riêng. Không bảo đảm độ sẵn sàng của PeerJS Cloud.
+Kỹ thuật: GitHub Pages + WebRTC/PeerJS 1.5.5, PeerJS Cloud signaling công cộng, không có máy chủ game riêng hoặc TURN riêng. Một số mạng NAT/firewall có thể không kết nối. V0.02 đã tạo room thành công nhưng thử ghép giữa hai tab Cloud Browser bị timeout. V0.03 chưa xác nhận kết nối multiplayer thực tế.
 
 ## Kiểm thử và giới hạn
-23 kiểm tra logic bằng Node với DOM và transport mô phỏng đạt, gồm migration save V0.01, tự chủ NPC, full 8 người, từ chối người thứ 9, tạm ngưng AI khi vai đã có người, xác minh action phía host, trả vai khi mất kết nối, và kiểm tra dữ liệu phòng lỗi. Đây không phải bằng chứng đã chơi thành công với 8 người qua internet. Chưa có kiểm thử tải hoặc multiplayer production. 
-V0.01 vẫn chơi offline, không cần CDN nếu không mở phòng. Có lưu tiến trình cục bộ và xuất nhật ký JSON. Chưa có gia đình đa thế hệ đầy đủ, siêu nhiên, AI hiểu tự do toàn bộ câu hay trang đăng nhập.
-Nội dung và đồ họa nguyên bản. Chưa lựa chọn license cho LIFE.EXE; PeerJS là thư viện MIT.
+18 kiểm tra logic mô phỏng V0.03 qua Node: tạo thế giới, đi bộ, tìm đường, đổi khu vực, mở/đóng câu hỏi theo khoảng cách, thu nhập, NPC đi lại, đồng hồ, lưu/migration và kiểm tra khoảng cách người thật. Không phải kiểm thử tải hoặc bằng chứng kết nối 8 người thực tế. Đồ họa pixel-art nguyên bản vẽ qua Canvas; chưa có thế giới liên tục qua máy chủ, AI sinh chuyện tự do, gia đình đa thế hệ hay siêu nhiên đầy đủ. Chưa lựa chọn license LIFE.EXE.
 
-## Nguồn kỹ thuật
-- [PeerJS getting started](https://peerjs.com/client/getting-started)
-- [PeerJS FAQ: signaling và NAT](https://peerjs.com/client/faq)
-- [PeerServer Cloud](https://peerjs.com/server/cloud)
+Nguồn kỹ thuật: [PeerJS getting started](https://peerjs.com/client/getting-started), [PeerJS FAQ](https://peerjs.com/client/faq), [PeerServer Cloud](https://peerjs.com/server/cloud).
