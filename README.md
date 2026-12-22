@@ -1,26 +1,24 @@
 # LIFE.EXE — Khu phố số 48
 
-**V0.03 · Prototype 2D tương tác**
+**V0.04 · Thế giới online chung (prototype)**
 
-[🎮 Chơi LIFE.EXE](https://pt94dat.github.io/life-exe/)
+- [🎮 Chơi LIFE.EXE trên GitHub Pages](https://pt94dat.github.io/life-exe/)
+- [🌐 Máy chủ game / link dự phòng](https://life-exe-world-pt94dat.mpham22.chatgpt.site/)
 
-## Cách chơi
-- WASD / phím mũi tên: đi bộ; nhấp/chạm bản đồ để tìm đường đến điểm đích. Nhấp vào NPC để đi tới họ và mở hội thoại khi ở đủ gần.
-- E: tương tác với NPC gần nhất hoặc địa điểm hiện tại. Esc đóng hộp thoại; các phím số chọn câu trả lời. Có điều khiển cảm ứng trên điện thoại.
-- Đi qua nhà trọ, văn phòng, quán cà phê, trạm xe buýt; NPC cũng đi lại, làm việc, nghỉ, trao đổi với nhau. Một giờ trò chơi trôi qua sau khoảng 20 giây khám phá hoặc một hành động có kết quả; tạm ngừng đồng hồ khi mở cửa sổ thao tác.
-- Nhật ký, Dân cư, Hồ sơ ở nút Nhật ký. Lưu cục bộ tương thích V0.01/V0.02. Hành động tự nhập hiểu nhóm hành động có luật, không phải chatbot AI.
-- 7 NPC độc lập, mục tiêu, nghề nghiệp, tiền, năng lượng, tâm trạng, kỹ năng, ký ức và quan hệ; sự kiện phụ thuộc hoàn cảnh, tình huống và xác suất.
+## Thế giới chung
+Mở link là tự động vào khu phố 48, không cần tạo phòng, mã mời hoặc tài khoản. Một cuộc đời có thể thuộc về NPC hoặc người thật. Tối đa 8 người thật đồng thời; nếu đầy, người đến sau chờ vai trống hoặc chọn offline. NPC tiếp quản khi người chơi rời hoặc ngừng kết nối khoảng 55 giây. Vai, tài sản, nghề nghiệp, quan hệ và bối cảnh trong khu phố được lưu trên máy chủ. Phiên ẩn danh gắn với từng tab, chưa có tài khoản đảm bảo quyền sở hữu nhân vật lâu dài. 
 
-## Phòng chơi mời (experimental)
-1. Chọn **Phòng chơi → Tạo phòng mới**, chia sẻ link hoặc mã.
-2. Người chơi mới được ghép vào một vai NPC còn trống; tối đa 8 người kể cả chủ phòng. NPC tiếp quản khi người chơi rời.
-3. Chủ phòng là authority, giữ trạng thái và giữ tab mở. Gửi vị trí qua data channel, hành động có giới hạn; chưa cho troll/xung đột với người thật khi chưa có cơ chế đồng thuận.
-4. Khi chủ phòng đóng game, khách về bản offline. Link mời không phải tài khoản xác thực; không nhập dữ liệu cá nhân thật.
-5. V0.03 sử dụng giao thức phòng riêng; tất cả thành viên cần tải V0.03.
+- WASD / phím mũi tên, nhấp hoặc chạm bản đồ: đi bộ. Nhấp vào nhân vật để đi tới họ; E để tương tác gần; Esc đóng hộp thoại.
+- Gặp cả NPC và người thật; hiện bảng câu hỏi, hành động có luật, nhắn tin riêng với người thật ở gần, tắt tin nhắn nếu muốn.
+- Không cho phép trực tiếp gây hại hoặc tước tài sản của người thật khi chưa có cơ chế đồng thuận. Không nhập thông tin cá nhân thật.
+- Đồng hồ và thời tiết chung; NPC di chuyển theo lịch và hoàn cảnh. Một lượt khoảng 20 giây khi có phiên hoạt động; tiến trình lúc vắng người được bù có giới hạn khi có kết nối lại.
+- Chế độ offline vẫn lưu riêng trên thiết bị. Link phòng mời V0.03 chỉ là chế độ cũ; không cần dùng để vào thế giới chung.
 
-Kỹ thuật: GitHub Pages + WebRTC/PeerJS 1.5.5, PeerJS Cloud signaling công cộng, không có máy chủ game riêng hoặc TURN riêng. Một số mạng NAT/firewall có thể không kết nối. V0.02 đã tạo room thành công nhưng thử ghép giữa hai tab Cloud Browser bị timeout. V0.03 chưa xác nhận kết nối multiplayer thực tế.
+## Kiến trúc
+GitHub Pages phục vụ giao diện tĩnh; máy chủ persistent dùng Sites Worker + D1. Máy chủ quyết định vai, hành động, tiền và trạng thái NPC; client gửi ý định và nhận snapshot định kỳ (~850 ms). Mã frontend dùng Canvas, đồ họa pixel-art nguyên bản. Backend được triển khai từ kho nguồn riêng của Site. Không phải P2P phụ thuộc chủ phòng.
 
-## Kiểm thử và giới hạn
-21 kiểm tra logic mô phỏng V0.03 qua Node: tạo thế giới, đi bộ, tìm đường, đổi khu vực, mở/đóng câu hỏi theo khoảng cách, thu nhập, NPC đi lại, đồng hồ, lưu/migration và kiểm tra khoảng cách người thật. Kiểm tra trực tiếp GitHub Pages đã mở được hộp thoại Hà và thực thi lựa chọn. Không phải kiểm thử tải hoặc bằng chứng kết nối 8 người thực tế. Đồ họa pixel-art nguyên bản vẽ qua Canvas; chưa có thế giới liên tục qua máy chủ, AI sinh chuyện tự do, gia đình đa thế hệ hay siêu nhiên đầy đủ. Chưa lựa chọn license LIFE.EXE.
-
-Nguồn kỹ thuật: [PeerJS getting started](https://peerjs.com/client/getting-started), [PeerJS FAQ](https://peerjs.com/client/faq), [PeerServer Cloud](https://peerjs.com/server/cloud).
+## Kiểm thử
+- 27/27 kiểm tra tích hợp backend trên SQLite adapter: ghép vai, đủ 8 người, người thứ 9 chờ, lưu tài sản, rời/timeout, vị trí, chat gần, chống spam/tác động từ xa và hành động do máy chủ xử lý.
+- 9/9 kiểm tra mô phỏng frontend.
+- Kiểm thử trực tiếp URL máy chủ công khai bằng hai phiên trình duyệt độc lập: cả hai thấy 2 người thật + 6 NPC, Khánh đi đến Lan, gửi và nhận tin nhắn; khi một phiên rời đi, phiên còn lại thấy 1 người thật + 7 NPC.
+- Chưa kiểm thử tải thực tế với 8 người trên các máy/mạng khác nhau. Chưa có đăng nhập, lưu nhân vật cá nhân xuyên thiết bị, AI tạo chuyện tự do, hệ gia đình/kiếp sau hoàn chỉnh hay bản đồ mở rộng. Không phải hệ thống MMO quy mô lớn. Chưa lựa chọn license LIFE.EXE.
