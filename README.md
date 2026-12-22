@@ -21,6 +21,6 @@
 Kỹ thuật: GitHub Pages + WebRTC/PeerJS 1.5.5, PeerJS Cloud signaling công cộng, không có máy chủ game riêng hoặc TURN riêng. Một số mạng NAT/firewall có thể không kết nối. V0.02 đã tạo room thành công nhưng thử ghép giữa hai tab Cloud Browser bị timeout. V0.03 chưa xác nhận kết nối multiplayer thực tế.
 
 ## Kiểm thử và giới hạn
-18 kiểm tra logic mô phỏng V0.03 qua Node: tạo thế giới, đi bộ, tìm đường, đổi khu vực, mở/đóng câu hỏi theo khoảng cách, thu nhập, NPC đi lại, đồng hồ, lưu/migration và kiểm tra khoảng cách người thật. Không phải kiểm thử tải hoặc bằng chứng kết nối 8 người thực tế. Đồ họa pixel-art nguyên bản vẽ qua Canvas; chưa có thế giới liên tục qua máy chủ, AI sinh chuyện tự do, gia đình đa thế hệ hay siêu nhiên đầy đủ. Chưa lựa chọn license LIFE.EXE.
+21 kiểm tra logic mô phỏng V0.03 qua Node: tạo thế giới, đi bộ, tìm đường, đổi khu vực, mở/đóng câu hỏi theo khoảng cách, thu nhập, NPC đi lại, đồng hồ, lưu/migration và kiểm tra khoảng cách người thật. Kiểm tra trực tiếp GitHub Pages đã mở được hộp thoại Hà và thực thi lựa chọn. Không phải kiểm thử tải hoặc bằng chứng kết nối 8 người thực tế. Đồ họa pixel-art nguyên bản vẽ qua Canvas; chưa có thế giới liên tục qua máy chủ, AI sinh chuyện tự do, gia đình đa thế hệ hay siêu nhiên đầy đủ. Chưa lựa chọn license LIFE.EXE.
 
 Nguồn kỹ thuật: [PeerJS getting started](https://peerjs.com/client/getting-started), [PeerJS FAQ](https://peerjs.com/client/faq), [PeerServer Cloud](https://peerjs.com/server/cloud).
