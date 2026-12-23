@@ -1,24 +1,12 @@
-# LIFE.EXE — Khu phố số 48
+[Chơi LIFE.EXE](https://pt94dat.github.io/life-exe/) · [Máy chủ công khai](https://life-exe-world-pt94dat.mpham22.chatgpt.site/) · [Offline V0.04](https://pt94dat.github.io/life-exe/offline.html)
 
-**V0.04 · Thế giới online chung (prototype)**
+# LIFE.EXE V0.05 — Thành phố số 48
+Prototype public shared city; 8 slots (humans take NPC roles), server authoritative.
+- 9 walkable districts and 9 interactable objects: house, office, café, station, park, market, beach, clinic, civic office; object-specific actions, destination shortcuts and WASD.
+- 12 allocated skills (24 points, cap 5) and optional free maximum talent. One profile configuration per inherited resident; custom specialty is a descriptive label, not arbitrary executable ability.
+- PvP opt-in for both humans, safe districts, new-join protection, pair and target cooldown, energy/defense, injuries and clinic recovery. NPC targets can be attacked except safe areas; law prototype tracks witnesses, report and fictional fine. No permanent death, real legal simulation or detailed criminal mechanics.
+- 17 authored storylets, NPC schedules, chat, work, job transitions, inventory, health, reputation, stress. No generative AI, persistent personal accounts, full family tree, supernatural gameplay, vehicles driving, or unlimited population yet. Life state/generation/family/history fields are foundations only.
+- V4 main record lazily upgraded in place; existing row copied to backup-v004 before migration, no deletion or reset. Offline v4 preserved separately. No added storage binding or paid subscription.
+- Tests: node worker/test.mjs (40 checks, in-memory SQLite adapter), node --check worker/index.js, bash scripts/build.sh, node scripts/validate-artifact.mjs. Browser QA separate.
 
-- [🎮 Chơi LIFE.EXE trên GitHub Pages](https://pt94dat.github.io/life-exe/)
-- [🌐 Máy chủ game / link dự phòng](https://life-exe-world-pt94dat.mpham22.chatgpt.site/)
-
-## Thế giới chung
-Mở link là tự động vào khu phố 48, không cần tạo phòng, mã mời hoặc tài khoản. Một cuộc đời có thể thuộc về NPC hoặc người thật. Tối đa 8 người thật đồng thời; nếu đầy, người đến sau chờ vai trống hoặc chọn offline. NPC tiếp quản khi người chơi rời hoặc ngừng kết nối khoảng 55 giây. Vai, tài sản, nghề nghiệp, quan hệ và bối cảnh trong khu phố được lưu trên máy chủ. Phiên ẩn danh gắn với từng tab, chưa có tài khoản đảm bảo quyền sở hữu nhân vật lâu dài. 
-
-- WASD / phím mũi tên, nhấp hoặc chạm bản đồ: đi bộ. Nhấp vào nhân vật để đi tới họ; E để tương tác gần; Esc đóng hộp thoại.
-- Gặp cả NPC và người thật; hiện bảng câu hỏi, hành động có luật, nhắn tin riêng với người thật ở gần, tắt tin nhắn nếu muốn.
-- Không cho phép trực tiếp gây hại hoặc tước tài sản của người thật khi chưa có cơ chế đồng thuận. Không nhập thông tin cá nhân thật.
-- Đồng hồ và thời tiết chung; NPC di chuyển theo lịch và hoàn cảnh. Một lượt khoảng 20 giây khi có phiên hoạt động; tiến trình lúc vắng người được bù có giới hạn khi có kết nối lại.
-- Chế độ offline vẫn lưu riêng trên thiết bị. Link phòng mời V0.03 chỉ là chế độ cũ; không cần dùng để vào thế giới chung.
-
-## Kiến trúc
-GitHub Pages phục vụ giao diện tĩnh; máy chủ persistent dùng Sites Worker + D1. Máy chủ quyết định vai, hành động, tiền và trạng thái NPC; client gửi ý định và nhận snapshot định kỳ (~850 ms). Mã frontend dùng Canvas, đồ họa pixel-art nguyên bản. Backend được triển khai từ kho nguồn riêng của Site. Không phải P2P phụ thuộc chủ phòng.
-
-## Kiểm thử
-- 27/27 kiểm tra tích hợp backend trên SQLite adapter: ghép vai, đủ 8 người, người thứ 9 chờ, lưu tài sản, rời/timeout, vị trí, chat gần, chống spam/tác động từ xa và hành động do máy chủ xử lý.
-- 9/9 kiểm tra mô phỏng frontend.
-- Kiểm thử trực tiếp URL máy chủ công khai bằng hai phiên trình duyệt độc lập: cả hai thấy 2 người thật + 6 NPC, Khánh đi đến Lan, gửi và nhận tin nhắn; khi một phiên rời đi, phiên còn lại thấy 1 người thật + 7 NPC.
-- Chưa kiểm thử tải thực tế với 8 người trên các máy/mạng khác nhau. Chưa có đăng nhập, lưu nhân vật cá nhân xuyên thiết bị, AI tạo chuyện tự do, hệ gia đình/kiếp sau hoàn chỉnh hay bản đồ mở rộng. Không phải hệ thống MMO quy mô lớn. Chưa lựa chọn license LIFE.EXE.
+Live browser QA: two independent sessions joined the same public world, nearby chat delivered, Khánh moved from home to beach and swimming reduced energy 100 → 85; profile preview confirmed 5/5 gifted logic and 2 remaining points without committing a resident profile.
